@@ -1,0 +1,466 @@
+{
+  "descriptive": {
+    "latency": {
+      "count": 186,
+      "mean": 5.634680085295698,
+      "median": 4.36525122,
+      "std": 4.680741384550886,
+      "variance": 21.90933990904734,
+      "min": 1.000669086,
+      "max": 24.70589199,
+      "range": 23.705222904000003,
+      "q1": 2.30187086025,
+      "q3": 7.613946783499999,
+      "iqr": 5.312075923249999
+    },
+    "ttft": {
+      "count": 186,
+      "mean": 0.30008966531731185,
+      "median": 0.0636729435,
+      "std": 0.9629840477922347,
+      "variance": 0.927338276302317,
+      "min": 0.020699352,
+      "max": 7.383157869,
+      "range": 7.362458516999999,
+      "q1": 0.039601371499999996,
+      "q3": 0.175915106,
+      "iqr": 0.1363137345
+    },
+    "tokens_per_second": {
+      "count": 186,
+      "mean": 54.51709021435485,
+      "median": 54.603791130000005,
+      "std": 22.74581117706028,
+      "variance": 517.3719261024803,
+      "min": 12.70121308,
+      "max": 110.4046949,
+      "range": 97.70348182,
+      "q1": 42.66197317,
+      "q3": 75.5910262975,
+      "iqr": 32.92905312749999
+    },
+    "latency_per_token_ms": {
+      "count": 186,
+      "mean": 23.305782041371813,
+      "median": 18.314043533282714,
+      "std": 13.55564611271463,
+      "variance": 183.75554153315525,
+      "min": 9.057585828703704,
+      "max": 78.73263711320753,
+      "range": 69.67505128450382,
+      "q1": 13.229083660831803,
+      "q3": 23.44007980732036,
+      "iqr": 10.210996146488556
+    }
+  },
+  "distribution": {
+    "latency": {
+      "skewness": 2.09324817789997,
+      "range": 23.705222904000003,
+      "iqr": 5.312075923249999,
+      "q1": 2.30187086025,
+      "q3": 7.613946783499999
+    },
+    "ttft": {
+      "skewness": 6.519507896157762,
+      "range": 7.362458516999999,
+      "iqr": 0.1363137345,
+      "q1": 0.039601371499999996,
+      "q3": 0.175915106
+    },
+    "tokens_per_second": {
+      "skewness": 0.11206102680399056,
+      "range": 97.70348182,
+      "iqr": 32.92905312749999,
+      "q1": 42.66197317,
+      "q3": 75.5910262975
+    },
+    "latency_per_token_ms": {
+      "skewness": 1.4869568470049273,
+      "range": 69.67505128450382,
+      "iqr": 10.210996146488556,
+      "q1": 13.229083660831803,
+      "q3": 23.44007980732036
+    }
+  },
+  "outliers": {
+    "latency": {
+      "lower": -5.666243024624999,
+      "upper": 15.582060668374998,
+      "count": 7,
+      "pct": 3.763440860215054
+    },
+    "ttft": {
+      "lower": -0.16486923025,
+      "upper": 0.38038570775,
+      "count": 21,
+      "pct": 11.290322580645162
+    },
+    "tokens_per_second": {
+      "lower": -6.731606521249979,
+      "upper": 124.98460598874998,
+      "count": 0,
+      "pct": 0.0
+    },
+    "latency_per_token_ms": {
+      "lower": -2.0874105589010323,
+      "upper": 38.75657402705319,
+      "count": 35,
+      "pct": 18.817204301075268
+    }
+  },
+  "correlation": {
+    "pairs": [
+      {
+        "x": "input_length",
+        "y": "ttft",
+        "n": 186,
+        "pearson": 0.5177971319041075,
+        "spearman": 0.7756886387627852
+      },
+      {
+        "x": "input_length",
+        "y": "latency_per_token_ms",
+        "n": 186,
+        "pearson": 0.1878875868331182,
+        "spearman": 0.1938362708217754
+      },
+      {
+        "x": "input_length",
+        "y": "latency",
+        "n": 186,
+        "pearson": 0.11754233368753553,
+        "spearman": 0.14183730403113845
+      },
+      {
+        "x": "output_length",
+        "y": "latency",
+        "n": 186,
+        "pearson": 0.6598914887088723,
+        "spearman": 0.7830284513906681
+      },
+      {
+        "x": "latency",
+        "y": "tokens_per_second",
+        "n": 186,
+        "pearson": -0.5011901595520674,
+        "spearman": -0.5086517257295246
+      }
+    ],
+    "matrix": {
+      "vars": [
+        "input_length",
+        "output_length",
+        "latency",
+        "ttft",
+        "tokens_per_second",
+        "latency_per_token_ms"
+      ],
+      "values": [
+        [
+          1.0,
+          7.324063550382049e-19,
+          0.11754233368753553,
+          0.5177971319041075,
+          -0.16971543067479455,
+          0.1878875868331182
+        ],
+        [
+          7.32406355038205e-19,
+          1.0,
+          0.6598914887088723,
+          -0.00220964049666956,
+          0.0629917258622882,
+          -0.0538822731039464
+        ],
+        [
+          0.11754233368753553,
+          0.6598914887088723,
+          1.0,
+          0.16886371167101258,
+          -0.5011901595520674,
+          0.5407737805858063
+        ],
+        [
+          0.5177971319041075,
+          -0.00220964049666956,
+          0.16886371167101258,
+          1.0,
+          -0.21588179052265644,
+          0.324234512673542
+        ],
+        [
+          -0.16971543067479455,
+          0.0629917258622882,
+          -0.5011901595520674,
+          -0.21588179052265644,
+          1.0,
+          -0.8822438648795725
+        ],
+        [
+          0.18788758683311824,
+          -0.05388227310394641,
+          0.5407737805858063,
+          0.3242345126735419,
+          -0.8822438648795725,
+          1.0
+        ]
+      ]
+    }
+  },
+  "groups": {
+    "rows": [
+      {
+        "group": "Short input",
+        "variable": "latency",
+        "n": 99,
+        "mean": 5.29432900769697,
+        "median": 4.273080886,
+        "std": 4.591202654521432
+      },
+      {
+        "group": "Short input",
+        "variable": "ttft",
+        "n": 99,
+        "mean": 0.05751366367696969,
+        "median": 0.040233874,
+        "std": 0.06045499767299484
+      },
+      {
+        "group": "Short input",
+        "variable": "latency_per_token_ms",
+        "n": 99,
+        "mean": 21.867468165544757,
+        "median": 17.72614237128713,
+        "std": 12.222415870434146
+      },
+      {
+        "group": "Long input",
+        "variable": "latency",
+        "n": 54,
+        "mean": 6.29287048837037,
+        "median": 5.032756726000001,
+        "std": 4.881114064148825
+      },
+      {
+        "group": "Long input",
+        "variable": "ttft",
+        "n": 54,
+        "mean": 0.8243902564075927,
+        "median": 0.3268881135,
+        "std": 1.672790911415395
+      },
+      {
+        "group": "Long input",
+        "variable": "latency_per_token_ms",
+        "n": 54,
+        "mean": 26.1990431508653,
+        "median": 21.40178519811124,
+        "std": 15.932726044723648
+      }
+    ],
+    "definition": "Short input: input_length <= 200 tokens; Long input: input_length >= 1000 tokens."
+  },
+  "models": [
+    {
+      "model": "Llama-3.1-8B-Instruct-GGUF",
+      "n": 18,
+      "mean_latency": 4.297975581777777,
+      "median_latency": 3.1082178975000003,
+      "median_ms_per_token": 10.991210504464286
+    },
+    {
+      "model": "Mistral-7B-Instruct-v0.3",
+      "n": 18,
+      "mean_latency": 3.3342141952222217,
+      "median_latency": 2.5410181275,
+      "median_ms_per_token": 12.720058294143058
+    },
+    {
+      "model": "Qwen2-7B-Instruct",
+      "n": 18,
+      "mean_latency": 3.363962732944445,
+      "median_latency": 2.537899963,
+      "median_ms_per_token": 12.765595300000001
+    },
+    {
+      "model": "Llama-3.1-8B-Instruct",
+      "n": 18,
+      "mean_latency": 3.4936134461111115,
+      "median_latency": 2.6435681195,
+      "median_ms_per_token": 13.226781706452766
+    },
+    {
+      "model": "gemma-2-9b-it",
+      "n": 15,
+      "mean_latency": 4.410602804133333,
+      "median_latency": 3.386228546,
+      "median_ms_per_token": 16.906606283433135
+    },
+    {
+      "model": "SOLAR-10.7B-Instruct-v1.0",
+      "n": 15,
+      "mean_latency": 4.6783149241999995,
+      "median_latency": 3.580680759,
+      "median_ms_per_token": 17.937795221115536
+    },
+    {
+      "model": "Llama-2-13b-chat-hf",
+      "n": 15,
+      "mean_latency": 5.434880543266668,
+      "median_latency": 4.16662965,
+      "median_ms_per_token": 20.781620465346535
+    },
+    {
+      "model": "Qwen1.5-14B-Chat",
+      "n": 18,
+      "mean_latency": 5.99184244688889,
+      "median_latency": 4.4491998135,
+      "median_ms_per_token": 22.189390699999997
+    },
+    {
+      "model": "Phi-3-medium-128k-instruct",
+      "n": 18,
+      "mean_latency": 6.005695651833333,
+      "median_latency": 4.6004490239999996,
+      "median_ms_per_token": 22.970986906187626
+    },
+    {
+      "model": "MPT-30b-instruct",
+      "n": 18,
+      "mean_latency": 8.77262057161111,
+      "median_latency": 8.3513600175,
+      "median_ms_per_token": 45.67058771972973
+    },
+    {
+      "model": "Yi-34B",
+      "n": 15,
+      "mean_latency": 13.034325234399997,
+      "median_latency": 9.71150219,
+      "median_ms_per_token": 48.68089839679359
+    }
+  ],
+  "by_input_length": [
+    {
+      "input_length": 20,
+      "n": 33,
+      "mean_ttft": 0.038443414633030304
+    },
+    {
+      "input_length": 100,
+      "n": 33,
+      "mean_ttft": 0.06274823091242424
+    },
+    {
+      "input_length": 200,
+      "n": 33,
+      "mean_ttft": 0.07134934548545455
+    },
+    {
+      "input_length": 500,
+      "n": 33,
+      "mean_ttft": 0.1698712484542424
+    },
+    {
+      "input_length": 1000,
+      "n": 33,
+      "mean_ttft": 0.2828000315760606
+    },
+    {
+      "input_length": 5000,
+      "n": 21,
+      "mean_ttft": 1.675460609714286
+    }
+  ],
+  "cleaning": {
+    "rows_loaded": 1143,
+    "conversion_failures": {
+      "token_count": 0,
+      "ttft": 429,
+      "latency": 0,
+      "tokens_per_second": 0,
+      "output_length": 0,
+      "input_length": 0
+    },
+    "rows_after_filter": 237,
+    "duplicates_removed": 0,
+    "missing_removed": 51,
+    "invalid_removed": 0,
+    "invalid_reasons": {
+      "latency <= 0": 0,
+      "ttft < 0": 0,
+      "tokens_per_second <= 0": 0,
+      "token_count <= 0": 0,
+      "input_length <= 0": 0
+    },
+    "rows_final": 186,
+    "stage_order": [
+      "Load",
+      "Standardize",
+      "Filter (Library = vLLM) - applied before cleaning",
+      "Clean (duplicates, missing, invalid)",
+      "Analyze",
+      "Visualize",
+      "Export"
+    ]
+  },
+  "meta": {
+    "title": "Inference Latency Variation Across Input Size and Models in LLM Serving Benchmarks",
+    "topic_id": "AIP-01",
+    "topic_name": "Inference Latency Spikes",
+    "dataset_name": "LLM Inference Benchmark (rbgo/llm-inference-benchmark)",
+    "dataset_url": "https://huggingface.co/datasets/rbgo/llm-inference-benchmark",
+    "license": "No license stated on the dataset page - confirm with the instructor before redistributing",
+    "filter_text": "Library = vLLM",
+    "n_final": 186,
+    "run_at": "2026-12-06 11:39:58",
+    "runtime_s": 8.423,
+    "stage_times_s": {
+      "load": 0.137,
+      "standardize": 0.033,
+      "filter": 0.009,
+      "clean": 0.02,
+      "analyze": 0.045,
+      "visualize": 8.151,
+      "export": 0.024
+    },
+    "timing_scope": "Load, standardize, filter, clean, analyze, render 4 PNG + 2 HTML animations, export tables (1143 raw rows read, 186 analyzed).",
+    "ddof": 1,
+    "outlier_rule": "Tukey IQR fences, k = 1.5",
+    "files": {
+      "hist": "fig1_latency_histogram.png",
+      "box": "fig2_latency_per_token_boxplot.png",
+      "scatter": "fig3_ttft_vs_input_scatter.png",
+      "heat": "fig4_correlation_heatmap.png",
+      "anim1": "anim1_ttft_by_input_length.html",
+      "anim2": "anim2_cumulative_observations.html"
+    }
+  },
+  "var_info": {
+    "latency": {
+      "label": "End-to-end latency",
+      "unit": "s"
+    },
+    "ttft": {
+      "label": "Time to first token (TTFT)",
+      "unit": "s"
+    },
+    "tokens_per_second": {
+      "label": "Generation speed",
+      "unit": "tokens/s"
+    },
+    "latency_per_token_ms": {
+      "label": "Latency per generated token (derived)",
+      "unit": "ms/token"
+    }
+  },
+  "interp": {
+    "hist": "Median latency is 4.37 s against a mean of 5.63 s (SD 4.68 s, n = 186). Skewness = 2.09, so the distribution is right-skewed (a tail of slower runs). 7 run(s) (3.8%) lie outside the IQR fences (-5.67 to 15.58 s). They are flagged, not removed: they may simply be runs with long outputs rather than faults.",
+    "box": "Median latency per generated token ranges from 11.0 ms/token (Llama-3.1-8B-Instruct-GGUF) to 48.7 ms/token (Yi-34B), about 4.4x. This is a derived estimate (latency / token count) that removes most of the effect of output length.",
+    "scatter": "TTFT and input length show a moderate association (Pearson r = 0.52, Spearman rho = 0.78). Longer prompts are associated with a longer wait for the first token in this sample; this does not prove causation, and each model/library setup behaves differently.",
+    "heat": "The strongest listed pair is output_length vs latency (r = 0.66). Pearson r only measures linear association; 'n/a' cells mean one variable is constant in the subset.",
+    "groups": "Short-input runs (n = 99) have median TTFT 0.040 s; long-input runs (n = 54) have 0.327 s (8.1x).",
+    "anim1": "Frames step through 6 input lengths, from 20 to 5,000 tokens. Bars are mean TTFT per model on a fixed y-axis; the average across models rises from 0.038 s to 1.675 s. Frames are categories, not time.",
+    "anim2": "Each frame adds more of the 186 analyzed observations, ordered by input length (not by time), so you can watch latency-per-token spread out as longer inputs are included. Axes stay fixed across frames."
+  }
+}

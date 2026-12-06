@@ -1,0 +1,11 @@
+{% extends 'auth_base.html' %}
+{% block title %}Signed Out · {{ cfg.TOPIC_ID }}{% endblock %}
+{% block content %}
+<svg class="check" viewBox="0 0 80 80" aria-hidden="true">
+  <circle cx="40" cy="40" r="34"/><path d="M24 41 L36 53 L58 28"/>
+</svg>
+<h1>You're signed out 👋</h1>
+<p class="sub">Your session has ended. Protected pages need a new sign in.</p>
+<a class="btn linkbtn" href="{{ url_for('login') }}">Sign in again</a>
+<p class="alt"><a href="{{ url_for('home') }}">Back to home</a></p>
+{% endblock %}

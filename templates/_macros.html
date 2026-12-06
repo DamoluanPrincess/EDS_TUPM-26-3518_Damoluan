@@ -1,0 +1,21 @@
+{% macro field(f, placeholder='') %}
+<div class="field">
+  {{ f.label }}
+  {{ f(placeholder=placeholder, autocomplete='off') }}
+  {% for e in f.errors %}<span class="err">⚠ {{ e }}</span>{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro flashes() %}
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, msg in messages %}<p class="flash {{ category }}">{{ msg }}</p>{% endfor %}
+{% endwith %}
+{% endmacro %}
+
+{% macro run_button(back='/dashboard') %}
+<form method="POST" action="{{ url_for('run_analysis') }}" class="inline">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="back" value="{{ back }}">
+  <button type="submit">▶ Run Analysis</button>
+</form>
+{% endmacro %}

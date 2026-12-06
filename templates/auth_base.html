@@ -1,0 +1,25 @@
+{% from '_macros.html' import flashes %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ cfg.TOPIC_ID }}{% endblock %}</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body class="auth-body">
+  <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+  <ul class="floaties">
+    <li>TTFT</li><li>p99</li><li>ms</li><li>tokens/s</li><li>queue</li><li>⚡</li><li>latency</li><li>🎀</li>
+  </ul>
+  <svg class="pulse" viewBox="0 0 700 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,60 L60,60 L80,20 L100,90 L120,60 L200,60 L220,10 L245,100 L270,60 L360,60 L380,30 L400,80 L420,60 L520,60 L545,5 L570,110 L595,60 L700,60"/>
+  </svg>
+  <main class="auth-card">
+    <img class="auth-logo" src="{{ url_for('static', filename='images/TUP.png') }}" alt="TUP Logo">
+    {{ flashes() }}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

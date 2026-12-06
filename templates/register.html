@@ -1,0 +1,15 @@
+{% extends 'auth_base.html' %}
+{% from '_macros.html' import field %}
+{% block title %}Sign Up · {{ cfg.TOPIC_ID }}{% endblock %}
+{% block content %}
+<h1>Create your account ✨</h1>
+<p class="sub">Join the latency lab. Passwords are stored hashed.</p>
+<form method="POST" novalidate>
+  {{ form.hidden_tag() }}
+  {{ field(form.email, 'you@example.com') }}
+  {{ field(form.password, 'At least 8 characters') }}
+  {{ field(form.confirm, 'Repeat your password') }}
+  {{ form.submit(class_='btn') }}
+</form>
+<p class="alt">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+{% endblock %}

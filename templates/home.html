@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <p class="chip">Topic ID · {{ cfg.TOPIC_ID }}</p>
+  <h2>{{ cfg.PROJECT_TITLE }}</h2>
+  <h3>The engineering problem</h3>
+  <p>LLM serving systems sometimes respond much more slowly than usual. Those <strong>latency spikes</strong> hurt user
+  experience and capacity planning. This project asks: <em>how does latency vary with input size and model, and how much of
+  the variation could be explained by input length alone?</em></p>
+  <h3>What this app does</h3>
+  <p>It loads a public LLM inference benchmark, applies a documented filter, cleans the data, computes statistics with NumPy,
+  and presents four graphs and two playable animations on a protected dashboard.</p>
+  <p>Dataset: <a href="{{ cfg.DATASET_URL }}" target="_blank" rel="noopener">{{ cfg.DATASET_NAME }}</a></p>
+  <p>
+    {% if current_user.is_authenticated %}
+      <a class="btn-link" href="{{ url_for('dashboard') }}">Open dashboard</a>
+    {% else %}
+      <a class="btn-link" href="{{ url_for('login') }}">Sign In</a>
+      <a class="btn-link alt" href="{{ url_for('register') }}">Sign Up</a>
+    {% endif %}
+  </p>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{
+  "rows_loaded": 1143,
+  "conversion_failures": {
+    "token_count": 0,
+    "ttft": 429,
+    "latency": 0,
+    "tokens_per_second": 0,
+    "output_length": 0,
+    "input_length": 0
+  },
+  "rows_after_filter": 237,
+  "duplicates_removed": 0,
+  "missing_removed": 51,
+  "invalid_removed": 0,
+  "invalid_reasons": {
+    "latency <= 0": 0,
+    "ttft < 0": 0,
+    "tokens_per_second <= 0": 0,
+    "token_count <= 0": 0,
+    "input_length <= 0": 0
+  },
+  "rows_final": 186,
+  "stage_order": [
+    "Load",
+    "Standardize",
+    "Filter (Library = vLLM) - applied before cleaning",
+    "Clean (duplicates, missing, invalid)",
+    "Analyze",
+    "Visualize",
+    "Export"
+  ]
+}

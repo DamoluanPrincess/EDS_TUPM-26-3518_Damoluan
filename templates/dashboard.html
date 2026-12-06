@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import run_button %}
+{% block title %}Research Dashboard · {{ cfg.TOPIC_ID }}{% endblock %}
+{% block content %}
+<div class="card">
+  <p class="chip">Topic ID · {{ cfg.TOPIC_ID }}</p>
+  <h2>{{ cfg.PROJECT_TITLE }}</h2>
+  <p>Signed in as <strong>{{ current_user.email }}</strong></p>
+  {{ run_button('/dashboard') }}
+</div>
+
+{% if not results %}
+<div class="card center">
+  <h3>No results yet 🌸</h3>
+  <p>Press <strong>Run Analysis</strong> to load the dataset, clean it, compute the statistics, and generate the graphs and animations.</p>
+  <p class="note">The original CSV must be at <code>data/LLM-inference-benchmark-3.csv</code> (see data/README.txt).</p>
+</div>
+{% else %}
+{% set d = results.descriptive %}{% set o = results.outliers %}{% set vi = results.var_info %}
+
+<section class="cards">
+  <div class="stat"><span>{{ results.meta.n_final }}</span>observations analyzed</div>
+  <div class="stat"><span>{{ '%.2f'|format(d.latency.median) }} s</span>median latency</div>
+  <div class="stat"><span>{{ '%.2f'|format(d.latency.mean) }} s</span>mean latency</div>
+  <div class="stat"><span>{{ '%.1f'|format(d.latency_per_token_ms.median) }}</span>median ms / token</div>
+  <div class="stat"><span>{{ o.latency.count }}</span>latency outliers flagged</div>
+</section>
+
+<div class="card">
+  <h3>Source and subset</h3>
+  <p><strong>Dataset:</strong> <a href="{{ results.meta.dataset_url }}" target="_blank" rel="noopener">{{ results.meta.dataset_name }}</a><br>
+  <strong>Selected subset (unique filter):</strong> {{ results.meta.filter_text }}<br>
+  <strong>Comparison groups:</strong> {{ results.groups.definition }}<br>
+  <strong>Last run:</strong> {{ results.meta.run_at }} ({{ results.meta.runtime_s }} s)</p>
+  <h3>Cleaning summary</h3>
+  {% set c = results.cleaning %}
+  <table class="data-table small">
+    <tr><th>Rows loaded</th><td>{{ c.rows_loaded }}</td></tr>
+    <tr><th>Rows after filter</th><td>{{ c.rows_after_filter }}</td></tr>
+    <tr><th>Conversion failures (to NaN)</th><td>{{ c.conversion_failures.values()|sum }}</td></tr>
+    <tr><th>Duplicates removed</th><td>{{ c.duplicates_removed }}</td></tr>
+    <tr><th>Missing values removed</th><td>{{ c.missing_removed }}</td></tr>
+    <tr><th>Invalid values removed</th><td>{{ c.invalid_removed }}</td></tr>
+    <tr><th>Final rows</th><td><strong>{{ c.rows_final }}</strong></td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h3>Descriptive statistics <span class="note">(sample statistics, ddof = {{ results.meta.ddof }})</span></h3>
+  <div class="scroll"><table class="data-table">
+    <tr><th>Variable</th><th>n</th><th>Mean</th><th>Median</th><th>Std</th><th>Variance</th><th>Skewness</th><th>Range</th><th>IQR</th><th>Outliers (IQR rule)</th></tr>
+    {% for k, v in d.items() %}
+    <tr><td>{{ vi[k].label }} ({{ vi[k].unit }})</td><td>{{ v.count }}</td><td>{{ '%.4g'|format(v.mean) }}</td><td>{{ '%.4g'|format(v.median) }}</td>
+      <td>{{ '%.4g'|format(v.std) }}</td><td>{{ '%.4g'|format(v.variance) }}</td>
+      <td>{{ 'n/a' if results.distribution[k].skewness is none else '%.2f'|format(results.distribution[k].skewness) }}</td>
+      <td>{{ '%.4g'|format(v.range) }}</td><td>{{ '%.4g'|format(v.iqr) }}</td>
+      <td>{{ o[k].count }} ({{ '%.1f'|format(o[k].pct) }}%)</td></tr>
+    {% endfor %}
+  </table></div>
+  <p class="note">Variance is in squared units; standard deviation is in the variable's own unit. Outliers are flagged with Tukey fences ({{ results.meta.outlier_rule }}) and kept in the data.</p>
+
+  <h3>Correlation</h3>
+  <table class="data-table small">
+    <tr><th>Pair</th><th>Pearson r</th><th>Spearman ρ</th></tr>
+    {% for p in results.correlation.pairs %}
+    <tr><td>{{ p.x }} vs {{ p.y }}</td><td>{{ 'n/a' if p.pearson is none else '%.3f'|format(p.pearson) }}</td><td>{{ 'n/a' if p.spearman is none else '%.3f'|format(p.spearman) }}</td></tr>
+    {% endfor %}
+  </table>
+
+  <h3>Group comparison</h3>
+  <div class="scroll"><table class="data-table small">
+    <tr><th>Group</th><th>Variable</th><th>n</th><th>Mean</th><th>Median</th><th>Std</th></tr>
+    {% for g in results.groups.rows %}
+    <tr><td>{{ g.group }}</td><td>{{ g.variable }}</td><td>{{ g.n }}</td><td>{{ '%.4g'|format(g.mean) }}</td><td>{{ '%.4g'|format(g.median) }}</td><td>{{ '%.4g'|format(g.std) }}</td></tr>
+    {% endfor %}
+  </table></div>
+  <p class="finding">💡 {{ results.interp.groups }}</p>
+</div>
+
+<h2 class="section">Static graphs</h2>
+{% set figs = [('hist','Q1. How is end-to-end latency distributed?'),
+               ('box','Q2. Do models differ in latency per generated token?'),
+               ('scatter','Q3. How does TTFT change with input length?'),
+               ('heat','Q4. Which variables move together?')] %}
+{% for key, question in figs %}
+<div class="card fig-row">
+  <figure><img src="{{ url_for('output_file', kind='static', filename=results.meta.files[key]) }}" alt="{{ question }}"></figure>
+  <div><h3>{{ question }}</h3><p class="finding">{{ results.interp[key] }}</p></div>
+</div>
+{% endfor %}
+
+<h2 class="section">Data animations <span class="note">(use ▶ Play / ⏸ Pause under each figure)</span></h2>
+{% set anims = [('anim1','Animation 1 · Mean TTFT by input length','Frame variable: input length in tokens (category frames, ascending).'),
+                ('anim2','Animation 2 · Cumulative observations','Frame variable: cumulative number of observations, ordered by input length (not time).')] %}
+{% for key, title, frame in anims %}
+<div class="card">
+  <h3>{{ title }}</h3>
+  <iframe class="anim" src="{{ url_for('output_file', kind='animations', filename=results.meta.files[key]) }}" title="{{ title }}" loading="lazy"></iframe>
+  <p class="note">{{ frame }}</p>
+  <p class="finding">{{ results.interp[key] }}</p>
+</div>
+{% endfor %}
+
+<div class="card">
+  <h3>Downloads</h3>
+  <p>
+    {% for f in ['results.json','descriptive_stats.csv','group_comparison.csv','correlations.csv','model_summary.csv','cleaning_summary.json','cleaned_data.csv'] %}
+    <a class="btn-link alt" href="{{ url_for('output_file', kind='tables', filename=f) }}">{{ f }}</a>
+    {% endfor %}
+  </p>
+</div>
+{% endif %}
+{% endblock %}

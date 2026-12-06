@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Methodology · {{ cfg.TOPIC_ID }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>About & methodology 📚</h2>
+  <h3>Dataset source</h3>
+  <p><a href="{{ cfg.DATASET_URL }}" target="_blank" rel="noopener">{{ cfg.DATASET_NAME }}</a>. License: {{ cfg.DATASET_LICENSE }}.
+  Columns used: Token_Count, TTFT, Latency, Tokens-per-Second, output_length, input_length, Library, Model_Name.</p>
+  <h3>Processing steps</h3>
+  <ol>
+    <li><strong>Load</strong> the CSV and verify the required columns.</li>
+    <li><strong>Standardize</strong> numeric fields and count conversion failures.</li>
+    <li><strong>Filter</strong> with the approved unique filter (<em>{{ cfg.FILTER_LIBRARY or 'none' }}</em> library).</li>
+    <li><strong>Clean</strong>: remove exact duplicates and rows with missing or invalid values; flag outliers, never delete them.</li>
+    <li><strong>Analyze</strong> with NumPy: mean, median, standard deviation, variance (ddof = {{ cfg.DDOF }}), skewness, IQR, Pearson/Spearman correlation, group comparison.</li>
+    <li><strong>Visualize</strong>: four PNG graphs and two Matplotlib HTML animations.</li>
+    <li><strong>Present</strong> them in login-protected Flask views, then <strong>Export</strong> tables and files to <code>outputs/</code>.</li>
+  </ol>
+  <h3>Application features (retained from Activity 10 → new)</h3>
+  <p>Retained: Flask structure, SQLAlchemy user model, Flask-WTF forms, Flask-Login protected routes, shared base template.
+  New: animated Sign In / Sign Up / Sign Out pages, password confirmation, POST + CSRF logout, research pipeline, dashboard, protected output downloads.</p>
+  <h3>Limitations</h3>
+  <ul>
+    <li>The data are benchmark runs, not production request logs: there is no timestamp, so animations use category or cumulative frames.</li>
+    <li>The dataset page does not document units; latency and TTFT are interpreted as seconds. Verify with the source.</li>
+    <li>Whether "Latency" includes queuing or preprocessing is not documented; it is treated as end-to-end request time.</li>
+    <li>Associations are not causal; outliers are statistical flags, not confirmed faults.</li>
+  </ul>
+  <h3>Relationship to the paper</h3>
+  <p>The IEEE paper reports the same filtered subset, definitions and numbers shown on the dashboard.
+  {% if results %}Current run: {{ results.meta.n_final }} observations, {{ results.meta.filter_text }}.{% endif %}</p>
+</div>
+{% endblock %}

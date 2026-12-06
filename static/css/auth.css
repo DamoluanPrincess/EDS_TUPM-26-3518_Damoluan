@@ -1,0 +1,47 @@
+*{box-sizing:border-box}
+body.auth-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;
+  font-family:'Quicksand','Segoe UI',sans-serif;color:#7A2E4F;
+  background:linear-gradient(135deg,#FFE4EF,#FFC8DE,#FFA3C6,#FF8FB8);background-size:300% 300%;animation:bg 12s ease infinite}
+@keyframes bg{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+.orb{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+.orb1{width:320px;height:320px;background:#fff;top:-80px;left:-60px}
+.orb2{width:260px;height:260px;background:#FF6FA5;bottom:-60px;right:8%;animation-duration:18s}
+.orb3{width:200px;height:200px;background:#fff;bottom:20%;left:10%;animation-duration:11s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,-40px) scale(1.2)}}
+.floaties{list-style:none;margin:0;padding:0;position:absolute;inset:0;pointer-events:none}
+.floaties li{position:absolute;bottom:-40px;font-weight:700;color:rgba(255,255,255,.85);animation:rise 12s linear infinite}
+.floaties li:nth-child(1){left:6%;animation-delay:0s}.floaties li:nth-child(2){left:18%;animation-delay:2s}
+.floaties li:nth-child(3){left:30%;animation-delay:5s}.floaties li:nth-child(4){left:44%;animation-delay:1s}
+.floaties li:nth-child(5){left:58%;animation-delay:6s}.floaties li:nth-child(6){left:70%;animation-delay:3s}
+.floaties li:nth-child(7){left:82%;animation-delay:7s}.floaties li:nth-child(8){left:92%;animation-delay:4s}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.pulse{position:absolute;left:0;bottom:6%;width:100%;height:120px;opacity:.9}
+.pulse path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1500;stroke-dashoffset:1500;
+  filter:drop-shadow(0 0 6px #fff);animation:draw 4.5s linear infinite}
+@keyframes draw{0%{stroke-dashoffset:1500}70%{stroke-dashoffset:0}100%{stroke-dashoffset:-1500}}
+.auth-card{position:relative;z-index:2;width:min(420px,92vw);background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-radius:28px;padding:28px 26px;
+  text-align:center;box-shadow:0 20px 50px rgba(214,69,127,.35);border:2px solid #fff;animation:rise-in .8s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes rise-in{from{opacity:0;transform:translateY(40px) scale(.95)}to{opacity:1;transform:none}}
+.auth-logo{width:70px;height:70px;border-radius:50%;background:#fff;border:3px solid #FFA3C6;object-fit:cover;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+h1{margin:10px 0 4px;color:#D6457F;font-size:26px}
+.sub{margin:0 0 16px;font-size:14px}
+.field{text-align:left;margin-bottom:12px;display:flex;flex-direction:column;gap:4px}
+label{font-weight:700;font-size:14px}
+input[type=text],input[type=password],input[type=email],input:not([type]){padding:11px 14px;border:2px solid #FFC8DE;border-radius:14px;font-family:inherit;font-size:15px;background:#FFF5F9;color:#7A2E4F;transition:.25s}
+input:focus{outline:none;border-color:#FF6FA5;box-shadow:0 0 0 5px rgba(255,111,165,.25);transform:scale(1.02)}
+.err{color:#C4204F;font-size:13px;animation:shake .4s}
+.btn,input[type=submit]{width:100%;margin-top:6px;background:#FF6FA5;color:#fff;border:none;border-radius:999px;padding:12px;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;
+  box-shadow:0 4px 0 #D6457F;transition:.15s;animation:glow 2.4s ease-in-out infinite;text-decoration:none;display:inline-block}
+.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 #D6457F}
+.linkbtn{width:auto;padding:12px 28px}
+@keyframes glow{50%{box-shadow:0 4px 0 #D6457F,0 0 22px rgba(255,111,165,.7)}}
+.alt{font-size:14px;margin:14px 0 0}.alt a{color:#D6457F;font-weight:700}
+.flash{padding:9px 14px;border-radius:14px;font-weight:700;font-size:14px;margin:8px 0;animation:shake .45s}
+.flash.error{background:#FFE4E9;color:#C4204F;border:2px solid #FFB3C6}
+.flash.success{background:#E6FFF1;color:#1E7B4B;border:2px solid #A8EBC6;animation:rise-in .5s both}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.check{width:90px;height:90px;margin:4px auto 0;display:block}
+.check circle{fill:#E6FFF1;stroke:#FF6FA5;stroke-width:4;stroke-dasharray:215;stroke-dashoffset:215;animation:stroke .8s ease forwards}
+.check path{fill:none;stroke:#D6457F;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:stroke .5s .7s ease forwards}
+@keyframes stroke{to{stroke-dashoffset:0}}
